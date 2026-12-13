@@ -1,6 +1,14 @@
-# CI/CD Tools and Practices Final Project Template
+# CI/CD Tools and Practices Final Project
 
-This repository contains the template to be used for the Final Project for the Coursera course **CI/CD Tools and Practices**.
+**Project name:** ci-cd-final-project — Counter microservice CI/CD pipeline
+
+This repository contains my Final Project for the Coursera course **CI/CD Tools and Practices** (IBM Skills Network).
+It is a Python Flask RESTful microservice that lets users create, read, update, delete and list counters,
+together with:
+
+- a **GitHub Actions** CI workflow (`.github/workflows/workflow.yml`) that checks out the code, installs dependencies, lints with **flake8** and runs the unit tests with **nose**;
+- **Tekton** tasks (`.tekton/tasks.yml`): `cleanup` (empties the pipeline workspace) and `nose` (runs the unit tests);
+- an **OpenShift Pipeline** (cleanup → git-clone → flake8 → nose → buildah → deploy) that builds the image and deploys the app to the OpenShift cluster.
 
 ## Usage
 
@@ -26,6 +34,9 @@ exit
 
 ## Tasks
 
+1. Create the CI workflow with GitHub Actions (checkout, install dependencies, lint with flake8, run unit tests with nose).
+2. Create the `cleanup` and `nose` Tekton tasks.
+3. Create the CD pipeline in OpenShift Pipelines: cleanup, git-clone, flake8, nose, buildah and openshift-client deploy.
 
 ## License
 
